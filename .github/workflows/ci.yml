@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4.1.0
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version: 22.12.0
+          cache: pnpm
+      - uses: peaceiris/actions-hugo@v3.0.0
+        with:
+          hugo-version: 0.152.2
+          extended: true
+      - run: pnpm install --frozen-lockfile
+      - name: Build CSS
+        run: pnpm run build:css
+      - name: Build site
+        run: pnpm run build
