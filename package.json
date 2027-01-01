@@ -23,12 +23,12 @@
   "license": "ISC",
   "packageManager": "pnpm@10.17.1",
   "dependencies": {
-    "@tailwindcss/cli": "^4.1.13",
+    "@tailwindcss/cli": "^4.3.5",
     "flexsearch": "^0.8.212",
-    "tailwindcss": "^4.1.13"
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@hugomods/prettier-config": "^0.2.0",
-    "prettier": "^3.7.4"
+    "prettier": "^3.10.3"
   }
 }
